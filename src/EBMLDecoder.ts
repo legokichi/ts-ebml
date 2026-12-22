@@ -228,6 +228,9 @@ export default class EBMLDecoder {
       case "u": {
         // Unsigned Integer - Big-endian, any size from 1 to 8 octets
         if (data.length > 6) {
+          if (data.length > 8) {
+            throw new Error("Unsigned integer length exceeds 8 octets");
+          }
           // feross/buffer shim can read over 7 octets
           // but nodejs buffer only can read under 6 octets
           // so use custom converter
